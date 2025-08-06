@@ -4,6 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Document</title>
+        <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
         <style>
             /* @import url('style.css'); */
             @import url('style.css') screen and (min-width: 200px) and (max-width: 400px);
@@ -36,6 +37,51 @@
             li#기준 + li {
                 color: green;
             }
+
+            /* 속성 선택자 */
+
+            /* 속성 존재 여부 */
+            li[title] {
+                color: rgb(255, 170, 12);
+            }
+            /* 속성 값이 같다면 */
+            li[title='할인'] {
+                color: rgb(26, 204, 136);
+            }
+            /* 공백 기준으로 포함된다면 ~: 요소선택자 */
+            li[title~='무료배송']::after {
+                content: ' [무료매송]';
+            }
+            /* 속성 값이 끝난다면 */
+            li[title$='품절'] {
+                color: grey;
+            }
+            /* 포함된다면 */
+            li[title*='무료'] {
+                text-decoration: underline;
+            }
+            /* 시작된다면 */
+            li[title^='hot'] {
+                color: red;
+                font-weight: bold;
+            }
+            /* and */
+            li[title~='할인'][title~='무료배송'] {
+                color: black;
+            }
+            /* or */
+            li[title~='할인'],
+            li[title~='무료배송'] {
+                color: black;
+            }
+            /* 가상 선택자  요소가아닌 위치나 상태로 선택하는 거 */
+            #fruit > ol > li:nth-child(2n) {
+                background-color: lime;
+            }
+
+            #fruit > ol > li:hover {
+                text-decoration: underline;
+            }
         </style>
     </head>
     <body>
@@ -49,10 +95,10 @@
             <li>요소4</li>
             <li id="fruit">
                 요소5
-                <!-- ol>li[title=""]*6 [tab] -->
+                <!-- ol>li[title=""]*6 [tab] gem code -->
                 <ol>
-                    <li title="">사과</li>
-                    <li title="할인">배</li>
+                    <li title="" data-marketing=" ">사과</li>
+                    <li title="할인 품절">배</li>
                     <li title="할인 무료배송">바나나</li>
                     <li title="무료배송 품절">수박</li>
                     <li title="hot 무료배송">복숭아</li>
@@ -61,5 +107,15 @@
             </li>
             <li>요소6</li>
         </ul>
+        <script>
+            // querySelector 는 하나만 선택함 jQuery는 여러개 선택
+            document.querySelector("li[title$='품절']").addEventListener('click', function () {
+                alert('품절입니다.');
+            });
+
+            $("li[title$='품절']").on('click', function () {
+                alert('품절입니다.');
+            });
+        </script>
     </body>
 </html>
